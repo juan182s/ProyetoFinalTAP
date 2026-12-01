@@ -1,0 +1,59 @@
+VETERINARIA - JavaFX + MySQL (Windows)
+======================================
+
+REQUISITOS
+  - Windows 10/11
+  - JDK 21 (por ejemplo Eclipse Temurin 21 o el que descarga IntelliJ)
+  - MySQL Server 8 (MySQL Installer for Windows), servicio "MySQL80"
+  - DataGrip (para la base de datos)
+  - IntelliJ IDEA (para el proyecto Java)
+
+1) BASE DE DATOS (DataGrip)
+  1. Revisa que el servicio MySQL80 este iniciado:
+     Win + R > services.msc > MySQL80 > Iniciar
+  2. En DataGrip: + > Data Source > MySQL
+     Host: localhost   Port: 3306   User: root   Password: (la tuya)
+     Si lo pide, "Download missing driver files". Test Connection > OK.
+  3. Abre veterinaria.sql, selecciona tu conexion arriba a la derecha,
+     Ctrl+A y Ctrl+Enter. Al final debe salir la tabla de conteos.
+
+2) PROYECTO (IntelliJ IDEA)
+  1. File > Open > selecciona la carpeta que contiene pom.xml.
+     Elige "Open as Project" y espera a que Maven descargue
+     JavaFX y mysql-connector-j.
+  2. File > Project Structure > SDK: 21.
+  3. Edita src\main\resources\db.properties y pon la contrasena
+     de root de TU MySQL en db.password.
+  4. Ejecuta la clase veterinaria.MainApp (boton verde).
+     Tambien funciona desde la pestana Maven: Plugins > javafx > javafx:run
+
+3) USUARIOS DE PRUEBA  (contrasena de todos: Vet2026!)
+  lmendoza, chernandez, agomez, mruiz, sramirez, jortega
+
+4) REGISTRO DE DOCTORES
+  En la pantalla de acceso da clic en "Regístrate aquí", llena los datos
+  del doctor y su usuario/contraseña. Se guarda el veterinario y su cuenta
+  en una sola transaccion; despues ya puede iniciar sesion.
+  Contrasena: minimo 8 caracteres, con letras y numeros.
+
+5) CITAS
+  Arriba se agenda la cita. En "Citas registradas" da clic en una fila y
+  luego en el boton:
+    - Pasar a Atendiendo   (solo citas PROGRAMADAS)
+    - Marcar como Completada (solo citas en ATENDIENDO)
+    - Eliminar cita
+
+  Si ya tenias la base creada y NO quieres borrar tus datos, en DataGrip
+  ejecuta solo esto para agregar el estado ATENDIENDO:
+    ALTER TABLE veterinaria.cita MODIFY estado
+      ENUM('PROGRAMADA','ATENDIENDO','COMPLETADA','CANCELADA')
+      NOT NULL DEFAULT 'PROGRAMADA';
+
+PROBLEMAS COMUNES
+  - "Communications link failure": el servicio MySQL80 esta detenido
+    o el puerto no es 3306.
+  - "Access denied for user 'root'": la contrasena de db.properties
+    no es la de tu MySQL.
+  - "Unknown database 'veterinaria'": falta ejecutar veterinaria.sql.
+  - "JavaFX runtime components are missing": ejecuta MainApp,
+    no VeterinariaApplication.
